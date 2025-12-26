@@ -3,634 +3,500 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Y2K Pink Cassette Player</title>
-    
-    <!-- Tailwind CSS -->
+    <title>Gửi Lời Nhắn Yêu Thương - Y2K Style</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- Google Fonts for Y2K Vibe -->
-    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
-    
-    <!-- Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <!-- Firebase SDKs -->
-    <script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js"></script>
-
     <style>
+        /* Y2K Global Styles */
         :root {
-            --pink-hot: #ff69b4;
-            --pink-light: #ffc0cb;
-            --pink-deep: #db2777;
-            --blue-y2k: #00ffff;
+            --hot-pink: #ff69b4;
+            --baby-pink: #ffc0cb;
+            --neon-pink: #ff1493;
+            --pixel-font: 'VT323', monospace;
+            --retro-font: 'Press Start 2P', cursive;
         }
-        
+
         body {
-            font-family: 'Comic Neue', cursive;
+            background-color: #ffe6ea;
             background-image: 
-                radial-gradient(circle at 10% 20%, rgb(255, 192, 203) 0%, rgb(255, 228, 225) 90%);
+                linear-gradient(#ff9eb5 1px, transparent 1px),
+                linear-gradient(90deg, #ff9eb5 1px, transparent 1px);
+            background-size: 20px 20px;
+            font-family: var(--pixel-font);
             overflow-x: hidden;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><text y="18" font-size="20">💖</text></svg>'), auto;
         }
 
-        .pixel-font {
-            font-family: 'VT323', monospace;
-        }
-
-        /* Y2K Scrollbar */
-        ::-webkit-scrollbar {
-            width: 12px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #ffe4e1; 
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #ff69b4; 
-            border: 2px solid #fff;
-        }
-
-        /* Cassette Styling */
-        .cassette-body {
-            background: linear-gradient(180deg, #ff69b4 0%, #ff1493 100%);
+        /* Retro Windows Box Shadow */
+        .retro-box {
+            background: #ffe6f2;
+            border: 2px solid #ff69b4;
             box-shadow: 
-                inset 0 2px 5px rgba(255,255,255,0.5),
-                inset 0 -2px 5px rgba(0,0,0,0.2),
-                10px 10px 0px rgba(0,0,0,0.2);
-            border-radius: 20px;
-            position: relative;
+                4px 4px 0px #ff1493,
+                8px 8px 0px rgba(255, 20, 147, 0.3);
+            border-radius: 4px;
         }
 
-        .screw {
-            width: 12px;
-            height: 12px;
-            background: silver;
-            border-radius: 50%;
+        /* Cassette Tape CSS Art */
+        .cassette {
+            width: 300px;
+            height: 190px;
+            background: #333;
+            border-radius: 15px;
+            position: relative;
+            margin: 0 auto;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .cassette:active {
+            transform: scale(0.98);
+        }
+
+        .cassette-body {
             position: absolute;
-            box-shadow: inset 1px 1px 2px rgba(0,0,0,0.5);
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            background: linear-gradient(135deg, #ff69b4, #ffb6c1);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 15px;
+            border: 2px solid #ff1493;
+        }
+
+        .cassette-label {
+            width: 85%;
+            height: 35px;
+            background: white;
+            border-radius: 4px;
+            margin-bottom: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-        }
-        .screw::after {
-            content: '+';
-            color: #555;
-            font-family: monospace;
-            font-weight: bold;
-            font-size: 14px;
-            line-height: 10px;
-        }
-
-        .sticker-label {
-            background: #fff0f5;
-            border-radius: 10px;
-            box-shadow: 0 0 5px rgba(0,0,0,0.1);
-        }
-
-        .tape-window {
-            background: #333;
-            border-radius: 4px;
-            border: 2px solid #555;
+            font-family: 'VT323', monospace;
+            font-size: 1.5rem;
+            color: #ff1493;
+            border: 1px dashed #ff69b4;
             position: relative;
             overflow: hidden;
+        }
+
+        .cassette-window {
+            width: 70%;
+            height: 60px;
+            background: #222;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            position: relative;
+            border: 2px solid #555;
+            overflow: hidden;
+        }
+
+        .cassette-window::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(90deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 50%, rgba(255,255,255,0.1) 100%);
+            z-index: 10;
+            pointer-events: none;
         }
 
         .reel {
             width: 40px;
             height: 40px;
-            border: 8px solid #fff;
+            background: white;
             border-radius: 50%;
+            border: 4px solid #fff;
             position: relative;
-            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
-        
-        .reel::after {
-            content: '';
+
+        /* Tape connection */
+        .tape-strip {
             position: absolute;
-            top: -8px; left: 10px;
-            width: 4px; height: 40px;
-            background: #fff;
-        }
-        .reel::before {
-            content: '';
-            position: absolute;
-            top: 10px; left: -8px;
-            width: 40px; height: 4px;
-            background: #fff;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 40px;
+            background: #111;
+            z-index: 0;
+            border-radius: 50%;
+            top: 20px;
         }
 
         .reel-teeth {
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            width: 100%; height: 100%;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at center, transparent 30%, #333 31%, #333 40%, transparent 41%),
+                conic-gradient(from 0deg, transparent 0deg 10deg, #333 10deg 50deg, transparent 50deg 60deg, #333 60deg 100deg, transparent 100deg 110deg, #333 110deg 150deg, transparent 150deg 160deg, #333 160deg 200deg, transparent 200deg 210deg, #333 210deg 250deg, transparent 250deg 260deg, #333 260deg 300deg, transparent 300deg 310deg, #333 310deg 350deg, transparent 350deg 360deg);
             border-radius: 50%;
-            border: 2px dashed #888;
         }
 
-        .spinning .reel {
+        /* Animation class */
+        .playing .reel-teeth {
             animation: spin 2s linear infinite;
         }
 
         @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
 
-        /* Retro Buttons */
-        .retro-btn {
-            border: 3px solid #000;
-            box-shadow: 4px 4px 0px #000;
-            transition: all 0.1s;
+        .screw {
+            width: 8px;
+            height: 8px;
+            background: silver;
+            border-radius: 50%;
+            position: absolute;
+            box-shadow: inset 1px 1px 1px rgba(0,0,0,0.5);
         }
-        .retro-btn:active {
-            transform: translate(2px, 2px);
-            box-shadow: 2px 2px 0px #000;
+        .screw.tl { top: 5px; left: 5px; }
+        .screw.tr { top: 5px; right: 5px; }
+        .screw.bl { bottom: 5px; left: 5px; }
+        .screw.br { bottom: 5px; right: 5px; }
+
+        /* Custom Input File */
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
         }
         
-        .retro-input {
-            border: 3px solid #db2777;
-            background: #fff;
-            box-shadow: inset 4px 4px 0px rgba(0,0,0,0.1);
+        .file-input-wrapper input[type=file] {
+            font-size: 100px;
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            cursor: pointer;
         }
 
-        /* Marquee */
+        /* Blinking Text */
+        .blink {
+            animation: blinker 1s linear infinite;
+        }
+        @keyframes blinker {
+            50% { opacity: 0; }
+        }
+
+        /* Marquee Effect for Label */
         .marquee-container {
+            width: 100%;
             overflow: hidden;
             white-space: nowrap;
         }
         .marquee-content {
             display: inline-block;
+            padding-left: 100%;
             animation: marquee 10s linear infinite;
         }
         @keyframes marquee {
-            0% { transform: translateX(100%); }
-            100% { transform: translateX(-100%); }
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+        
+        /* Floating hearts background */
+        .floating-heart {
+            position: fixed;
+            color: rgba(255, 105, 180, 0.4);
+            animation: floatUp 10s linear infinite;
+            z-index: -1;
+            font-size: 20px;
         }
 
-        /* Stickers */
-        .sticker {
-            position: absolute;
-            filter: drop-shadow(2px 2px 0px rgba(0,0,0,0.2));
-            pointer-events: none;
-            z-index: 10;
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
         }
 
-        /* Loading Overlay */
-        #loader {
-            backdrop-filter: blur(5px);
-            background: rgba(255, 255, 255, 0.5);
+        /* Mobile specific adjustments */
+        @media (max-width: 640px) {
+            .cassette { transform: scale(0.9); }
         }
     </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-4 relative">
+<body class="flex flex-col items-center min-h-screen py-8 relative">
 
-    <!-- Background Elements -->
-    <div class="fixed top-0 left-0 w-full h-full pointer-events-none overflow-hidden z-0 opacity-50">
-        <div class="absolute top-10 left-10 text-6xl text-pink-400 opacity-20 rotate-12">♥</div>
-        <div class="absolute bottom-20 right-20 text-8xl text-purple-400 opacity-20 -rotate-12">★</div>
-        <div class="absolute top-1/2 left-20 text-4xl text-blue-300 opacity-30">♫</div>
-        <div class="absolute top-20 right-1/2 text-5xl text-yellow-300 opacity-30">✿</div>
-    </div>
+    <!-- Sparkles/Hearts Container (JS will populate) -->
+    <div id="hearts-container"></div>
 
     <!-- Main Container -->
-    <div id="app" class="w-full max-w-2xl bg-white/80 border-4 border-pink-500 p-6 rounded-3xl shadow-xl relative z-10 backdrop-blur-sm">
+    <div class="w-full max-w-md px-4">
         
         <!-- Header -->
-        <div class="text-center mb-6">
-            <h1 class="text-4xl md:text-5xl font-black text-pink-600 drop-shadow-md tracking-tighter" style="-webkit-text-stroke: 1px black;">
-                MINI CASSETTE PLAYER
+        <header class="text-center mb-8">
+            <h1 class="text-5xl text-pink-600 mb-2 drop-shadow-md" style="font-family: var(--retro-font);">
+                Y2K <span class="text-pink-400">MIX</span>
             </h1>
-            <div class="flex justify-center gap-2 mt-2 text-pink-500 font-bold text-sm">
-                <span>★ EST. 2000 ★</span>
-                <span>DIGITAL LOVE</span>
-                <span>★ Hi-Fi ★</span>
+            <div class="text-xl bg-white inline-block px-2 border border-pink-500">
+                <span class="blink">★ Gửi lời yêu thương ★</span>
             </div>
-        </div>
+        </header>
 
-        <!-- The Cassette -->
-        <div class="relative mx-auto w-full max-w-md aspect-[1.6/1] cassette-body flex items-center justify-center p-4 mb-8">
-            <!-- Screws -->
-            <div class="screw top-2 left-2"></div>
-            <div class="screw top-2 right-2"></div>
-            <div class="screw bottom-2 left-2"></div>
-            <div class="screw bottom-2 right-2"></div>
-
-            <!-- Sticker Label -->
-            <div class="sticker-label w-full h-[85%] relative flex flex-col p-3">
-                
-                <!-- Title Line -->
-                <div class="h-8 bg-pink-200 w-full mb-2 border-b-2 border-pink-300 flex items-center px-2">
-                    <span class="pixel-font text-xl text-pink-800 w-full text-center truncate" id="tapeTitleDisplay">
-                        Mixtape For You...
-                    </span>
-                </div>
-
-                <!-- Window Area -->
-                <div class="flex-1 flex justify-center items-center gap-4">
-                    <div id="reel-container" class="tape-window w-48 h-24 flex items-center justify-between px-3 bg-gray-800">
-                         <!-- Left Reel -->
-                         <div class="reel border-white relative">
-                             <div class="reel-teeth"></div>
-                         </div>
-                         
-                         <!-- Tape Strip -->
-                         <div class="h-12 w-full bg-black mx-1 opacity-50 relative overflow-hidden">
-                             <div class="w-full h-full bg-gradient-to-b from-transparent via-brown-800 to-transparent"></div>
-                         </div>
-
-                         <!-- Right Reel -->
-                         <div class="reel border-white relative">
-                            <div class="reel-teeth"></div>
-                         </div>
-                    </div>
-                </div>
-
-                <!-- Bottom Label -->
-                <div class="h-6 mt-2 flex justify-between items-end px-2 text-xs font-bold text-gray-500">
-                    <span>A</span>
-                    <span>NR [Normal]</span>
-                    <span>60min</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Controls Area -->
-        <div class="bg-pink-100 p-4 rounded-xl border-2 border-pink-400 border-dashed relative">
-            
-            <!-- Mode Switcher (Create vs Listen) -->
-            <div id="mode-controls" class="flex justify-center gap-4 mb-4">
-                <button onclick="switchMode('create')" class="text-sm font-bold text-pink-600 hover:underline decoration-wavy">● TẠO BĂNG MỚI</button>
-                <button onclick="switchMode('listen')" class="text-sm font-bold text-purple-600 hover:underline decoration-wavy">● NGHE BĂNG</button>
-            </div>
-
-            <!-- CREATE MODE -->
-            <div id="create-mode" class="block">
-                <div class="space-y-4 text-center">
-                    <input type="text" id="inputTitle" maxlength="25" placeholder="Đặt tên cho băng (vd: Gửi Crush...)" 
-                        class="w-full text-center p-2 rounded-lg pixel-font text-xl retro-input outline-none text-pink-700 placeholder-pink-300">
-                    
-                    <div class="flex justify-center gap-4">
-                        <button id="btnRec" class="retro-btn bg-red-500 text-white w-16 h-16 rounded-full flex items-center justify-center hover:bg-red-400">
-                            <i data-lucide="mic"></i>
-                        </button>
-                        <button id="btnStopRec" class="retro-btn bg-gray-700 text-white w-16 h-16 rounded-full flex items-center justify-center hover:bg-gray-600 hidden">
-                            <i data-lucide="square"></i>
-                        </button>
-                        
-                        <!-- Hidden file input -->
-                        <input type="file" id="fileInput" accept="audio/*" class="hidden">
-                        <button onclick="document.getElementById('fileInput').click()" class="retro-btn bg-blue-400 text-white w-16 h-16 rounded-full flex items-center justify-center hover:bg-blue-300">
-                            <i data-lucide="upload"></i>
-                        </button>
-                    </div>
-
-                    <p id="recStatus" class="pixel-font text-lg text-pink-600 h-6">Sẵn sàng ghi âm...</p>
-
-                    <div id="previewArea" class="hidden flex flex-col items-center gap-2 mt-2 p-2 bg-white rounded border border-pink-300">
-                        <audio id="audioPreview" controls class="w-full h-8"></audio>
-                        <button id="btnSave" class="retro-btn bg-green-400 text-white px-6 py-2 rounded-full font-bold text-lg w-full mt-2 hover:bg-green-300">
-                            LƯU & LẤY LINK ➜
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- LISTEN MODE -->
-            <div id="listen-mode" class="hidden">
-                <div class="space-y-4 text-center">
-                    <div class="flex gap-2">
-                        <input type="text" id="tapeIdInput" placeholder="Nhập mã băng ở đây..." 
-                            class="flex-1 p-2 rounded-lg pixel-font text-xl retro-input outline-none text-purple-700">
-                        <button onclick="loadTapeManual()" class="retro-btn bg-purple-500 text-white px-4 rounded-lg">
-                            <i data-lucide="search"></i>
-                        </button>
-                    </div>
-
-                    <div class="flex justify-center gap-6 mt-4">
-                        <button id="btnPlay" class="retro-btn bg-green-500 text-white w-20 h-20 rounded-full flex items-center justify-center text-3xl hover:bg-green-400 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
-                            <i data-lucide="play" fill="currentColor"></i>
-                        </button>
-                        <button id="btnPause" class="retro-btn bg-yellow-400 text-white w-20 h-20 rounded-full flex items-center justify-center text-3xl hover:bg-yellow-300 hidden">
-                            <i data-lucide="pause" fill="currentColor"></i>
-                        </button>
-                    </div>
-                    
-                    <p id="playerStatus" class="pixel-font text-lg text-purple-600 h-6 mt-2">Đang chờ băng...</p>
-                    
-                    <!-- Hidden Player -->
-                    <audio id="mainPlayer" class="hidden"></audio>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- Share Modal -->
-        <div id="shareModal" class="hidden absolute top-0 left-0 w-full h-full bg-white/90 backdrop-blur-md z-50 rounded-3xl flex flex-col items-center justify-center p-6 text-center">
-            <h2 class="text-3xl font-black text-pink-600 mb-2">★ ĐÃ TẠO XONG! ★</h2>
-            <p class="mb-4 text-gray-600">Gửi mã này cho người ấy nhé:</p>
-            
-            <div class="bg-pink-100 border-2 border-pink-500 p-3 rounded-lg w-full mb-4 break-all font-mono text-lg font-bold text-pink-800 select-all" id="shareCodeDisplay">
-                Loading...
+        <!-- VIEW 1: UPLOAD (Creator Mode) -->
+        <div id="creator-view" class="retro-box p-6 flex flex-col items-center gap-6 transition-all duration-500">
+            <div class="text-center text-2xl text-pink-700">
+                1. Chọn file ghi âm
             </div>
             
-            <button onclick="copyCode()" class="retro-btn bg-blue-400 text-white px-6 py-2 rounded-full font-bold mb-2">
-                COPY MÃ
+            <div class="file-input-wrapper">
+                <button class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-6 rounded-none border-b-4 border-pink-700 active:border-b-0 active:mt-1 font-mono text-xl">
+                    <i class="fas fa-folder-open mr-2"></i> Tải Lên (MP3/WAV)
+                </button>
+                <input type="file" id="audio-upload" accept="audio/*" />
+            </div>
+            <p id="file-name" class="text-gray-500 text-lg italic h-6">Chưa chọn tệp...</p>
+
+            <div class="w-full">
+                <label class="block text-pink-700 text-xl mb-2 text-center">2. Nhập lời nhắn trên băng</label>
+                <input type="text" id="tape-label-input" maxlength="25" placeholder="Ví dụ: Gửi Crush <3" 
+                    class="w-full bg-white border-2 border-pink-400 text-pink-600 text-xl p-2 text-center outline-none focus:border-pink-600 font-mono" />
+            </div>
+
+            <button onclick="createTape()" class="w-full bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-3 px-4 rounded-none border-b-4 border-indigo-700 active:border-b-0 active:mt-1 mt-4 text-2xl">
+                ★ TẠO BĂNG CASSETTE ★
             </button>
-            <button onclick="closeModal()" class="text-gray-400 underline text-sm mt-4">Đóng lại</button>
         </div>
 
-        <!-- Loader -->
-        <div id="loader" class="hidden absolute top-0 left-0 w-full h-full rounded-3xl z-50 flex items-center justify-center">
-            <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-pink-600"></div>
+        <!-- VIEW 2: SHARE (Success Mode) -->
+        <div id="share-view" class="hidden retro-box p-6 flex flex-col items-center gap-4 text-center">
+            <h2 class="text-3xl text-pink-600 font-bold">Đã đóng gói!</h2>
+            <p class="text-xl">Băng của bạn đã sẵn sàng để gửi.</p>
+            <div class="bg-white p-2 border border-dashed border-gray-400 w-full break-all font-mono text-sm text-gray-500 select-all">
+                https://y2k-love.vn/share/cassette-123...
+            </div>
+            <p class="text-sm text-red-400 italic">(Đây là link giả lập cho demo)</p>
+            <button onclick="openPlayer()" class="bg-green-500 text-white py-2 px-4 border-b-4 border-green-700 active:border-b-0 text-xl">
+                <i class="fas fa-play mr-2"></i> Mở băng ngay
+            </button>
+            <button onclick="resetApp()" class="text-pink-500 underline text-lg">Làm lại</button>
         </div>
-        
+
+        <!-- VIEW 3: PLAYER (Recipient Mode) -->
+        <div id="player-view" class="hidden flex flex-col items-center w-full transition-opacity duration-1000 opacity-0">
+            
+            <!-- Message Balloon -->
+            <div class="bg-white border-2 border-black p-4 mb-8 relative rounded-lg max-w-xs text-center shadow-[4px_4px_0px_rgba(0,0,0,0.2)]">
+                <p class="text-2xl text-pink-600 leading-none">"Cậu có một tin nhắn thoại nè!"</p>
+                <div class="absolute -bottom-3 left-1/2 transform -translate-x-1/2 w-4 h-4 bg-white border-r-2 border-b-2 border-black rotate-45"></div>
+            </div>
+
+            <!-- The Cassette -->
+            <div class="cassette" id="cassette-tape" onclick="togglePlay()">
+                <div class="cassette-body">
+                    <!-- Screws -->
+                    <div class="screw tl"></div>
+                    <div class="screw tr"></div>
+                    <div class="screw bl"></div>
+                    <div class="screw br"></div>
+
+                    <!-- Label -->
+                    <div class="cassette-label">
+                        <div class="marquee-container">
+                            <div class="marquee-content" id="tape-label-display">
+                                NO TAPE LOADED
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reels Window -->
+                    <div class="cassette-window">
+                        <div class="tape-strip"></div>
+                        <div class="reel">
+                            <div class="reel-teeth"></div>
+                        </div>
+                        <div class="reel">
+                            <div class="reel-teeth"></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-2 text-white text-xs tracking-widest font-bold opacity-70">STEREO SOUND 60MIN</div>
+                </div>
+            </div>
+
+            <!-- Controls Info -->
+            <div class="mt-8 text-center">
+                <p id="status-text" class="text-xl text-pink-700 blink font-bold">CLICK VÀO BĂNG ĐỂ NGHE ▶</p>
+                <div class="mt-4 flex gap-4 justify-center">
+                    <button onclick="stopAudio()" class="bg-gray-200 p-3 rounded-full border-2 border-gray-400 hover:bg-gray-300">
+                        <i class="fas fa-stop text-gray-600"></i>
+                    </button>
+                    <button onclick="replayAudio()" class="bg-gray-200 p-3 rounded-full border-2 border-gray-400 hover:bg-gray-300">
+                        <i class="fas fa-redo text-gray-600"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button onclick="resetApp()" class="mt-12 text-white bg-pink-400 px-4 py-1 rounded-full text-lg hover:bg-pink-500">
+                ← Tạo băng mới
+            </button>
+        </div>
+
     </div>
 
-    <!-- Sticker Decorations placed absolutely outside main app to avoid clipping but relative to body -->
-    <div class="fixed bottom-4 left-4 text-xs text-pink-300 pixel-font">Made with ♡ by AI</div>
+    <!-- Hidden Audio Element -->
+    <audio id="audio-player"></audio>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getFirestore, collection, addDoc, getDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    <footer class="mt-12 text-pink-400 text-lg">
+        Made with <i class="fas fa-heart text-red-400 animate-pulse"></i> by Gemini
+    </footer>
 
-        // 1. Firebase Configuration
-        const firebaseConfig = JSON.parse(new URLSearchParams(window.location.search).get('firebaseConfig') || '{}');
-        // Fallback for environment variable if URL param is missing (Standard for this env)
-        const configStr = typeof __firebase_config !== 'undefined' ? __firebase_config : JSON.stringify({});
-        const finalConfig = JSON.parse(configStr);
-
-        const app = initializeApp(finalConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'y2k-cassette';
-
-        // 2. State & DOM Elements
-        let mediaRecorder;
-        let audioChunks = [];
-        let currentAudioBase64 = null;
-        let currentPlayingAudio = null;
+    <script>
+        // --- Variables ---
+        const audioUpload = document.getElementById('audio-upload');
+        const fileNameDisplay = document.getElementById('file-name');
+        const tapeLabelInput = document.getElementById('tape-label-input');
+        const tapeLabelDisplay = document.getElementById('tape-label-display');
         
-        // DOM
-        const els = {
-            app: document.getElementById('app'),
-            titleDisplay: document.getElementById('tapeTitleDisplay'),
-            reelContainer: document.getElementById('reel-container'),
-            inputTitle: document.getElementById('inputTitle'),
-            btnRec: document.getElementById('btnRec'),
-            btnStopRec: document.getElementById('btnStopRec'),
-            fileInput: document.getElementById('fileInput'),
-            recStatus: document.getElementById('recStatus'),
-            previewArea: document.getElementById('previewArea'),
-            audioPreview: document.getElementById('audioPreview'),
-            btnSave: document.getElementById('btnSave'),
-            shareModal: document.getElementById('shareModal'),
-            shareCodeDisplay: document.getElementById('shareCodeDisplay'),
-            loader: document.getElementById('loader'),
-            createMode: document.getElementById('create-mode'),
-            listenMode: document.getElementById('listen-mode'),
-            tapeIdInput: document.getElementById('tapeIdInput'),
-            btnPlay: document.getElementById('btnPlay'),
-            btnPause: document.getElementById('btnPause'),
-            mainPlayer: document.getElementById('mainPlayer'),
-            playerStatus: document.getElementById('playerStatus')
-        };
+        const creatorView = document.getElementById('creator-view');
+        const shareView = document.getElementById('share-view');
+        const playerView = document.getElementById('player-view');
+        
+        const cassetteTape = document.getElementById('cassette-tape');
+        const audioPlayer = document.getElementById('audio-player');
+        const statusText = document.getElementById('status-text');
 
-        // Initialize Icons
-        lucide.createIcons();
+        let isPlaying = false;
+        let audioUrl = null;
 
-        // 3. Auth & Init
-        async function init() {
-            try {
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-                
-                // Check for ID in URL to load immediately
-                // In this environment, URL params might be stripped, so we also rely on Manual Input
-                // But let's try a simulated param check
-                const urlParams = new URLSearchParams(window.location.search);
-                // Note: The system environment might not pass custom params easily in preview, 
-                // but this logic works for real deployments.
-            } catch (error) {
-                console.error("Auth error", error);
-            }
-        }
-        init();
-
-        // 4. Logic Functions
-
-        // --- UI Switching ---
-        window.switchMode = (mode) => {
-            if (mode === 'create') {
-                els.createMode.classList.remove('hidden');
-                els.createMode.classList.add('block');
-                els.listenMode.classList.add('hidden');
-                els.listenMode.classList.remove('block');
-                els.titleDisplay.innerText = "Mixtape For You...";
-                stopPlayback();
-            } else {
-                els.createMode.classList.add('hidden');
-                els.createMode.classList.remove('block');
-                els.listenMode.classList.remove('hidden');
-                els.listenMode.classList.add('block');
-                els.titleDisplay.innerText = "Insert Tape...";
-            }
-        };
-
-        window.closeModal = () => {
-            els.shareModal.classList.add('hidden');
-            // Reset for new tape
-            els.inputTitle.value = "";
-            els.previewArea.classList.add('hidden');
-            currentAudioBase64 = null;
-        };
-
-        window.copyCode = () => {
-            const code = els.shareCodeDisplay.innerText;
-            // Use execCommand for iframe compatibility
-            const textArea = document.createElement("textarea");
-            textArea.value = code;
-            document.body.appendChild(textArea);
-            textArea.select();
-            document.execCommand("copy");
-            document.body.removeChild(textArea);
+        // --- Background Effects ---
+        function createFloatingHearts() {
+            const container = document.getElementById('hearts-container');
+            const symbols = ['❤', '★', '✦', '✿'];
             
-            const btn = document.querySelector('#shareModal button');
-            const originalText = btn.innerText;
-            btn.innerText = "ĐÃ COPY!";
-            setTimeout(() => btn.innerText = originalText, 2000);
-        };
+            setInterval(() => {
+                const el = document.createElement('div');
+                el.classList.add('floating-heart');
+                el.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                el.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                container.appendChild(el);
 
-        // --- Recording Logic ---
-        els.btnRec.addEventListener('click', async () => {
-            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-                alert("Trình duyệt của bạn không hỗ trợ ghi âm!");
+                // Cleanup
+                setTimeout(() => {
+                    el.remove();
+                }, 10000);
+            }, 500);
+        }
+        createFloatingHearts();
+
+        // --- Step 1: Handle Upload ---
+        audioUpload.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                fileNameDisplay.innerText = "Đã chọn: " + file.name;
+                // Create a temporary URL for the uploaded file
+                audioUrl = URL.createObjectURL(file);
+                audioPlayer.src = audioUrl;
+            }
+        });
+
+        // --- Step 2: Create "Tape" ---
+        function createTape() {
+            if (!audioUrl) {
+                // Shake effect for error
+                creatorView.classList.add('translate-x-2');
+                setTimeout(() => creatorView.classList.remove('translate-x-2'), 100);
+                fileNameDisplay.innerText = "⚠ Bạn chưa chọn file nhạc!";
+                fileNameDisplay.classList.add('text-red-500');
                 return;
             }
 
-            try {
-                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                mediaRecorder = new MediaRecorder(stream);
-                audioChunks = [];
+            const labelText = tapeLabelInput.value.trim() || "BĂNG CỦA TUI";
+            tapeLabelDisplay.innerText = labelText + " ★ " + labelText + " ★ "; // Repeat for marquee
 
-                mediaRecorder.ondataavailable = event => {
-                    audioChunks.push(event.data);
-                };
-
-                mediaRecorder.onstop = () => {
-                    const audioBlob = new Blob(audioChunks, { type: 'audio/mp3' }); // fallback mime
-                    processAudioBlob(audioBlob);
-                    stream.getTracks().forEach(track => track.stop());
-                };
-
-                mediaRecorder.start();
-                els.btnRec.classList.add('hidden');
-                els.btnStopRec.classList.remove('hidden');
-                els.recStatus.innerText = "● Đang ghi âm...";
-                els.recStatus.classList.add('animate-pulse');
-                els.reelContainer.classList.add('spinning'); // Spin while recording just for fun visuals
-            } catch (err) {
-                console.error(err);
-                alert("Không thể truy cập microphone.");
-            }
-        });
-
-        els.btnStopRec.addEventListener('click', () => {
-            if (mediaRecorder) {
-                mediaRecorder.stop();
-                els.btnRec.classList.remove('hidden');
-                els.btnStopRec.classList.add('hidden');
-                els.recStatus.innerText = "Đã xong!";
-                els.recStatus.classList.remove('animate-pulse');
-                els.reelContainer.classList.remove('spinning');
-            }
-        });
-
-        // --- File Upload Logic ---
-        els.fileInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (file) {
-                if (file.size > 1000000) { // 1MB limit for Firestore doc safety
-                    alert("File quá lớn! Vui lòng chọn file dưới 1MB (khoảng 1 phút ghi âm).");
-                    return;
-                }
-                processAudioBlob(file);
-            }
-        });
-
-        function processAudioBlob(blob) {
-            const reader = new FileReader();
-            reader.readAsDataURL(blob);
-            reader.onloadend = () => {
-                currentAudioBase64 = reader.result;
-                els.audioPreview.src = currentAudioBase64;
-                els.previewArea.classList.remove('hidden');
-                els.recStatus.innerText = "Đã tải băng lên!";
-            };
+            // Switch views
+            creatorView.classList.add('hidden');
+            shareView.classList.remove('hidden');
         }
 
-        // --- Saving Logic (Firestore) ---
-        els.btnSave.addEventListener('click', async () => {
-            if (!currentAudioBase64) return;
-            if (!auth.currentUser) await signInAnonymously(auth);
-
-            const title = els.inputTitle.value.trim() || "Untitled Tape";
-            els.loader.classList.remove('hidden');
-
-            try {
-                // RULE 1: Strict Path
-                const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'tapes');
-                const docRef = await addDoc(colRef, {
-                    title: title,
-                    audio: currentAudioBase64,
-                    createdAt: serverTimestamp(),
-                    createdBy: auth.currentUser.uid
-                });
-
-                els.shareCodeDisplay.innerText = docRef.id;
-                els.shareModal.classList.remove('hidden');
-            } catch (e) {
-                console.error("Save failed", e);
-                alert("Lỗi khi lưu băng cassette. Thử lại nhé!");
-            } finally {
-                els.loader.classList.add('hidden');
-            }
-        });
-
-        // --- Playback Logic ---
-        window.loadTapeManual = async () => {
-            const id = els.tapeIdInput.value.trim();
-            if (!id) return;
+        // --- Step 3: Open Player ---
+        function openPlayer() {
+            shareView.classList.add('hidden');
+            playerView.classList.remove('hidden');
             
-            stopPlayback();
-            els.loader.classList.remove('hidden');
-            els.playerStatus.innerText = "Đang tìm băng...";
-
-            try {
-                if (!auth.currentUser) await signInAnonymously(auth);
-                
-                // RULE 1: Strict Path
-                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'tapes', id);
-                const docSnap = await getDoc(docRef);
-
-                if (docSnap.exists()) {
-                    const data = docSnap.data();
-                    els.titleDisplay.innerText = data.title;
-                    els.mainPlayer.src = data.audio;
-                    
-                    els.btnPlay.disabled = false;
-                    els.playerStatus.innerText = "Băng đã sẵn sàng!";
-                    
-                    // Auto play suggestion? Let's wait for user click due to browser policies
-                } else {
-                    els.playerStatus.innerText = "Không tìm thấy băng này :(";
-                    els.titleDisplay.innerText = "Error 404";
-                }
-            } catch (e) {
-                console.error(e);
-                els.playerStatus.innerText = "Lỗi kết nối...";
-            } finally {
-                els.loader.classList.add('hidden');
-            }
-        };
-
-        els.btnPlay.addEventListener('click', () => {
-            els.mainPlayer.play();
-            els.reelContainer.classList.add('spinning');
-            els.btnPlay.classList.add('hidden');
-            els.btnPause.classList.remove('hidden');
-            els.playerStatus.innerText = "Đang phát... ♪♪♪";
-        });
-
-        els.btnPause.addEventListener('click', () => {
-            els.mainPlayer.pause();
-            els.reelContainer.classList.remove('spinning');
-            els.btnPlay.classList.remove('hidden');
-            els.btnPause.classList.add('hidden');
-            els.playerStatus.innerText = "Đã tạm dừng.";
-        });
-
-        els.mainPlayer.addEventListener('ended', () => {
-            stopPlayback();
-            els.playerStatus.innerText = "Hết băng.";
-        });
-
-        function stopPlayback() {
-            els.mainPlayer.pause();
-            els.mainPlayer.currentTime = 0;
-            els.reelContainer.classList.remove('spinning');
-            els.btnPlay.classList.remove('hidden');
-            els.btnPause.classList.add('hidden');
+            // Fade in effect
+            setTimeout(() => {
+                playerView.classList.remove('opacity-0');
+            }, 100);
         }
 
-        // Live Title Update
-        els.inputTitle.addEventListener('input', (e) => {
-            els.titleDisplay.innerText = e.target.value || "Mixtape For You...";
+        // --- Player Logic ---
+        function togglePlay() {
+            if (!audioUrl) return;
+
+            if (isPlaying) {
+                pauseAudio();
+            } else {
+                playAudio();
+            }
+        }
+
+        function playAudio() {
+            audioPlayer.play();
+            cassetteTape.classList.add('playing');
+            statusText.innerHTML = '<span class="text-green-500">ĐANG PHÁT... ♫</span>';
+            statusText.classList.remove('blink');
+            isPlaying = true;
+        }
+
+        function pauseAudio() {
+            audioPlayer.pause();
+            cassetteTape.classList.remove('playing');
+            statusText.innerText = 'II TẠM DỪNG';
+            statusText.classList.add('blink');
+            isPlaying = false;
+        }
+
+        function stopAudio() {
+            audioPlayer.pause();
+            audioPlayer.currentTime = 0;
+            cassetteTape.classList.remove('playing');
+            statusText.innerText = 'CLICK VÀO BĂNG ĐỂ NGHE ▶';
+            statusText.classList.add('blink');
+            isPlaying = false;
+        }
+
+        function replayAudio() {
+            stopAudio();
+            playAudio();
+        }
+
+        // Handle audio ending
+        audioPlayer.addEventListener('ended', () => {
+            cassetteTape.classList.remove('playing');
+            statusText.innerText = 'ĐÃ HẾT BĂNG ■';
+            statusText.classList.add('blink');
+            isPlaying = false;
         });
+
+        // --- Reset ---
+        function resetApp() {
+            stopAudio();
+            audioUrl = null;
+            audioPlayer.src = "";
+            tapeLabelInput.value = "";
+            fileNameDisplay.innerText = "Chưa chọn tệp...";
+            fileNameDisplay.classList.remove('text-red-500');
+            
+            playerView.classList.add('hidden', 'opacity-0');
+            shareView.classList.add('hidden');
+            creatorView.classList.remove('hidden');
+        }
 
     </script>
 </body>
